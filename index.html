@@ -433,11 +433,12 @@ img,svg{max-width:100%}
       
       <div class="how-it-works">
         <div class="hiw-content">
-          <p><strong>Drying Index (0–100):</strong> Calculated using temperature, humidity, wind, dew point, UV index, cloud cover, and expected rain. 75+ is great, 35–74 is okay, below 35 is poor.</p>
+          <p><strong>Drying Index (0–100):</strong> Calculated using temperature (blended with the daytime "feels like" reading), humidity, wind, dew point, UV index, cloud cover, and expected rain. 75+ is great, 35–74 is okay, below 35 is poor.</p>
           <p><strong>Current vs. Forecast:</strong> The top red banner and the "Current Weather (Now)" pill show <em>real-time conditions</em>. The drying time and the Next 3 Days list use the <em>daily summary forecast</em>.</p>
           <p><strong>Daily summary &amp; daylight:</strong> The "Daily summary" averages the conditions between sunrise and sunset. If the estimated drying time is longer than the remaining daylight, the app will warn you with <em>"Not enough daylight..."</em> — even if it looks sunny right now. <strong>It also checks the current time:</strong> if it's already dark outside, it will tell you so and suggest indoor drying. In winter, days are short, so slow-drying clothes won't finish before sunset.</p>
           <p><strong>Late checks & warnings:</strong> PegCast calculates the latest ideal time to hang out your laundry based on how long it takes to dry and when the sun sets. If you check the app after this time (and the score is below 75), it will warn you with <em>"It is getting late..."</em> to let you know your clothes might not fully dry before sunset.</p>
           <p><strong>Morning frost &amp; dew:</strong> On cold mornings the grass and line may be frosted even if the air feels warmer. PegCast detects if the night temperature dropped near freezing. It will warn you to wait until the frost has melted and the line is dry before hanging clothes, and it adds extra time to the drying estimate.</p>
+          <p><strong>Feels like (day) &amp; wind chill:</strong> The "Feels like (day)" pill averages the daytime apparent temperature, so a cold, windy day scores lower than the thermometer alone suggests. When the wind makes it feel about 3°C or more colder, a "Bracing wind chill — feels colder than the reading, so expect slower drying." note appears and the drying estimate allows extra time; when the feels-like reading is at or near freezing, the score drops to zero.</p>
           <p><strong>Rain Warnings:</strong> A red banner appears if rain, snow, or freezing rain is expected in the next 6 hours.</p>
         </div>
       </div>
@@ -462,7 +463,7 @@ img,svg{max-width:100%}
       <p><strong>Understanding the "Daily summary" and daylight:</strong> The app calculates the "Daily summary" by averaging the weather conditions between sunrise and sunset, because nobody dries laundry in the middle of the night. It also calculates how long your laundry will take to dry. If the drying time is longer than the remaining daylight hours, you will see a warning: <em>"Not enough daylight to fully dry before sunset."</em> This can happen even on a beautiful sunny day in winter, simply because the sun sets too early. <strong>PegCast is also time-aware:</strong> if you check the app after sunset or before sunrise, it will clearly state <em>"It is currently dark outside"</em> and advise you to use indoor drying.</p>
       
       <div class="peg-tips">
-        <div class="peg-tip"><strong>Temperature (20%)</strong>Warmer air absorbs more moisture, so water evaporates from fabric faster. Around 15°C or above with sun is comfortable; below about 8°C outdoor drying becomes slow.</div>
+        <div class="peg-tip"><strong>Temperature (20%)</strong>Warmer air absorbs more moisture, so water evaporates from fabric faster. Around 15°C or above with sun is comfortable; below about 8°C outdoor drying becomes slow. The score blends in the daytime "feels like" reading, so a blustery, cold day dries slower than the raw temperature suggests.</div>
         <div class="peg-tip"><strong>Humidity (25%)</strong>Damp, humid air can only take a little extra water. Below 60% humidity dries well; above 80% the washing may stay damp all day.</div>
         <div class="peg-tip"><strong>Wind (25%)</strong>Moving air sweeps moisture away from the fabric. A gentle breeze is ideal; still air lets a humid layer build around each item.</div>
         <div class="peg-tip"><strong>Dew point (15%)</strong>The temperature at which air becomes saturated. A high dew point means muggy, damp air that slows drying, even if the sun is out.</div>
@@ -524,8 +525,8 @@ img,svg{max-width:100%}
 
       <h2>Make the most of the PegCast tabs</h2>
       <ul>
-        <li><strong>Today:</strong> live drying score, five weather factors, estimated drying time and the next three days.</li>
-        <li><strong>Planner:</strong> ranks the next three days, with a Google Calendar link and a downloadable .ics file for Apple Calendar and Outlook.</li>
+        <li><strong>Today:</strong> live drying score, six weather factors (including the daytime feels-like reading), estimated drying time and the next three days.</li>
+        <li><strong>Planner:</strong> ranks the next three days, with a Google Calendar link and a downloadable .ics file for Apple Calendar and Outlook; each event lists the daytime temperature, feels-like reading and forecast.</li>
         <li><strong>Stain:</strong> 24 common stain treatments, from red wine and coffee to grass, blood and makeup.</li>
         <li><strong>Symbols:</strong> 36 ISO 3758 care symbols decoded: wash, bleach, dry, iron and professional cleaning.</li>
         <li><strong>Settings:</strong> manage saved locations and clear stored data; everything stays on your device.</li>
@@ -546,6 +547,8 @@ img,svg{max-width:100%}
         <p class="peg-a">Only on dry, calm, frost-free days, and even then drying is slow. Most winter washes are better on a heated airer, radiator or tumble dryer; check the score before risking the line.</p>
         <div class="peg-q">Does wind help clothes dry?</div>
         <p class="peg-a">Yes — a gentle breeze replaces the damp air around the fabric and speeds evaporation. Very strong gusts can damage items or cause peg marks, so secure bedding and long garments.</p>
+        <div class="peg-q">What does the "Feels like (day)" factor mean?</div>
+        <p class="peg-a">It averages the daytime apparent temperature — how cold it actually feels with the wind, not just the thermometer reading. The score blends it with the actual air temperature; on blustery cold days a "Bracing wind chill — feels colder than the reading, so expect slower drying." note appears and extra time is added to the drying estimate, because evaporation slows when it feels near or below 5–10°C. When the feels-like reading is at or near freezing, the score drops to zero to keep wet fabric off the line.</p>
         <div class="peg-q">Why does humidity matter for drying?</div>
         <p class="peg-a">Humid air holds little extra moisture, so water leaves the fabric slowly. Low humidity (under about 60%) dries well; high humidity (over 80%) usually means a slow, damp day.</p>
         <div class="peg-q">Should washing dry in sun or shade?</div>
@@ -579,6 +582,7 @@ img,svg{max-width:100%}
 </div>
 <div class="factors">
 <div class="factor"><div class="v" id="fTemp">—</div><div class="l">Temperature (day)</div></div>
+<div class="factor"><div class="v" id="fFeels">—</div><div class="l">Feels like (day)</div></div>
 <div class="factor"><div class="v" id="fHum">—</div><div class="l">Humidity (day)</div></div>
 <div class="factor"><div class="v" id="fWind">—</div><div class="l">Wind (day)</div></div>
 <div class="factor"><div class="v" id="fRain">—</div><div class="l">Precip (day)</div></div>
@@ -677,7 +681,9 @@ function computeScore(temp, hum, wind, rainMm, dew, uv, cloud, feelslike){
   if (feelslike !== undefined && feelslike <= 0.5) {
     return 0;
   }
-  var t = clamp((temp - 5) * 5, 0, 100);
+  // Hőmérséklet komponens: a tényleges hőmérséklet 75%-ban, a hőérzet (szélhűtés) 25%-ban számít
+  var effTemp = (feelslike !== undefined && !isNaN(feelslike)) ? (0.75 * temp + 0.25 * feelslike) : temp;
+  var t = clamp((effTemp - 5) * 5, 0, 100);
   var h = clamp((100 - hum) * 1.67, 0, 100);
   var w = clamp(wind * 4, 0, 100);
   var d = clamp((15 - (dew || temp - (100 - hum) / 5)) * 10, 0, 100);
@@ -827,6 +833,11 @@ function showDayDetail(idx){
     else expl = 'Poor for outdoor drying — too cold, humid or calm. Laundry is unlikely to dry outside; use a tumble dryer, radiator or dehumidifier.';
   }
 
+  var chillGapD = dy.temp - dy.feelslike;
+  if (!isDark && chillGapD >= 3 && dy.feelslike > 0.5) {
+    expl += ' Bracing wind chill — feels colder than the reading, so expect slower drying.';
+  }
+
   var frostNote = dy.morningFrost ? ' <strong>Note:</strong> Morning frost/dew detected (min ' + dy.minTemp.toFixed(1) + '°C). Wait for the frost to clear before hanging out.' : '';
 
   var bestNote=isBest?(dy.score>=35?' This is the best day of the next 3.':' This is the best of the next 3 days, but still poor for drying outside.'):'';
@@ -842,7 +853,7 @@ function showDayDetail(idx){
   var el=document.getElementById('dayDetail');
   el.style.display='block';
   el.innerHTML='<div class="dd-title" style="color:'+bandColor+'">'+dayName(dy.date)+' — '+dy.score+'/100 ('+band+') <span style="font-size:.7rem;font-weight:normal;opacity:.7">(Daily summary)</span></div>'
-    +'<div class="dd-stats">'+dy.temp.toFixed(1)+'\u00b0C \u00b7 '+Math.round(dy.hum)+'% humidity \u00b7 '+Math.round(dy.wind/1.60934)+' mph wind \u00b7 '+precipStr+'</div>'
+    +'<div class="dd-stats">'+dy.temp.toFixed(1)+'\u00b0C \u00b7 '+Math.round(dy.hum)+'% humidity \u00b7 '+Math.round(dy.wind/1.60934)+' mph wind \u00b7 Feels '+dy.feelslike.toFixed(1)+'\u00b0C \u00b7 '+precipStr+'</div>'
     +'<p class="dd-text">'+expl+frostNote+bestNote+'</p>';
 }
 
@@ -908,7 +919,7 @@ async function check(query,label){
       if (avgTemp < 5) dryingHours += 3;
       else if (avgTemp < 10) dryingHours += 2;
       else if (avgTemp < 15) dryingHours += 1;
-      else if (avgTemp > 20) dryingHours -= 1;
+      else if (avgTemp > 20 || avgFeels > 20) dryingHours -= 1;
       
       if (avgHum > 85) dryingHours += 3;
       else if (avgHum > 75) dryingHours += 1.5;
@@ -925,7 +936,12 @@ async function check(query,label){
       if (avgUV > 3 && avgCloud < 50) dryingHours -= 1.5;
 
       if (morningFrost) dryingHours += 1.5;
-      
+
+      // Szélhűtés (chillGap = tényleges hőmérséklet - hőérzet): hideg, szeletes napon lassabb a száradás
+      var chillGap = avgTemp - avgFeels;
+      if (avgFeels < 5) dryingHours += 1.5;
+      else if (avgFeels < 10 && chillGap > 3) dryingHours += 1;
+
       dryingHours = Math.max(2, Math.min(14, dryingHours));
       
       var hangOutHour = Math.max(Math.ceil(srH) + 1, 7);
@@ -1015,9 +1031,15 @@ async function check(query,label){
     if (today.score < 35 && todayIsWet) {
         tipText = 'Poor for outdoor drying — ' + ((today.dayLabelDay && today.dayLabelDay.label) || (today.dayLabel && today.dayLabel.label) || today.condDay || today.cond).toLowerCase() + ' expected. Use a tumble dryer, radiator or indoor rack.';
     }
+
+    var chillGapToday = today.temp - today.feelslike;
+    if (!isDark && chillGapToday >= 3 && today.feelslike > 0.5) {
+      tipText += ' Bracing wind chill — it feels colder than the reading, so expect slower drying.';
+    }
     document.getElementById('scoreTip').textContent = tipText;
 
     document.getElementById('fTemp').textContent=today.temp.toFixed(1)+'°C';
+    document.getElementById('fFeels').textContent=today.feelslike.toFixed(1)+'°C';
     document.getElementById('fHum').textContent=Math.round(today.hum)+'%';
     document.getElementById('fWind').textContent=Math.round(today.wind/1.60934)+' mph';
     document.getElementById('fRain').textContent=today.rain>0?today.rain.toFixed(1)+' mm':'None';
@@ -1173,12 +1195,15 @@ function estimateDrying(){
     return;
   }
 
+  var chillGapE = d.temp - d.feelslike;
+  var chillWarning = (chillGapE >= 3 && d.feelslike > 0.5) ? '<div style="font-size:.74rem;color:#8e8e93;margin-top:4px">Bracing wind chill — feels colder than the reading, so expect slower drying.</div>' : '';
+
   var h = d.dryingHours || 6;
   var lo = Math.max(1, Math.round(h - 1));
   var hi = Math.round(h + 1);
 
   if (d.notEnoughDaylight) {
-    el.innerHTML = '<div style="font-size:1.5rem;font-weight:800;color:#ff9f0a;line-height:1.1">'+lo+'–'+hi+' hours</div><div style="font-size:.78rem;color:#ff3b30;margin-top:6px">Not enough daylight to fully dry before sunset — use indoor drying.</div>';
+    el.innerHTML = '<div style="font-size:1.5rem;font-weight:800;color:#ff9f0a;line-height:1.1">'+lo+'–'+hi+' hours</div><div style="font-size:.78rem;color:#ff3b30;margin-top:6px">Not enough daylight to fully dry before sunset — use indoor drying.</div>'+chillWarning;
     return;
   }
   
@@ -1189,7 +1214,7 @@ function estimateDrying(){
       msg = 'Wait for the frost to clear before hanging out.';
   }
 
-  el.innerHTML='<div style="font-size:1.5rem;font-weight:800;color:#007AFF;line-height:1.1">'+lo+'–'+hi+' hours</div><div style="font-size:.74rem;color:#8e8e93;margin-top:6px">'+msg+'</div>'+frostWarning;
+  el.innerHTML='<div style="font-size:1.5rem;font-weight:800;color:#007AFF;line-height:1.1">'+lo+'–'+hi+' hours</div><div style="font-size:.74rem;color:#8e8e93;margin-top:6px">'+msg+'</div>'+frostWarning+chillWarning;
 }
 renderStains();estimateDrying();
 
@@ -1228,6 +1253,9 @@ function downloadICS(dy){
   } else {
     calDesc += 'Not recommended for outdoor drying.';
   }
+  var calGapI = dy.temp - dy.feelslike;
+  if (calGapI >= 3 && dy.feelslike > 0.5) calDesc += ' Feels like ' + dy.feelslike.toFixed(1) + '°C — bracing wind chill, expect slower drying.';
+  else calDesc += ' Feels like ' + dy.feelslike.toFixed(1) + '°C.';
 
   var ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//PegCast//EN\nBEGIN:VEVENT\nUID:'+ymd+'@pegcast\nDTSTAMP:'+stamp+'\nDTSTART:'+ymd+'T'+startTimeStr+'\nDTEND:'+ymd+'T'+endTimeStr+'\nSUMMARY:Wash & dry laundry on '+eventDateStr+'\nDESCRIPTION:'+calDesc+'\nBEGIN:VALARM\nTRIGGER:-PT0M\nACTION:DISPLAY\nDESCRIPTION:Time to wash & dry your laundry!\nEND:VALARM\nEND:VEVENT\nEND:VCALENDAR';
   var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
@@ -1276,7 +1304,12 @@ function showPlannerDetail(idx){
     if (isWet) expl = 'Poor for outdoor drying — ' + ((dy.dayLabelDay && dy.dayLabelDay.label) || (dy.dayLabel && dy.dayLabel.label) || dy.condDay || dy.cond).toLowerCase() + ' expected. Laundry will not dry outside; use a tumble dryer, radiator or dehumidifier.';
     else expl = 'Poor for outdoor drying — too cold, humid or calm. Laundry is unlikely to dry outside; use a tumble dryer, radiator or dehumidifier.';
   }
-  
+
+  var chillGapP = dy.temp - dy.feelslike;
+  if (!isDark && chillGapP >= 3 && dy.feelslike > 0.5) {
+    expl += ' Bracing wind chill — feels colder than the reading, so expect slower drying.';
+  }
+
   var bestSc=Math.max.apply(null,lastDays.map(function(x){return x.score;}));var isBest=dy.score===bestSc;
   var bestNote=isBest?(dy.score>=35?' This is the best day of the next 3.':' This is the best of the next 3 days, but still poor for drying outside.'):'';
   
@@ -1345,6 +1378,9 @@ function showPlannerDetail(idx){
   } else {
     calDesc += 'Not recommended for outdoor drying.';
   }
+  var calGapP = dy.temp - dy.feelslike;
+  if (calGapP >= 3 && dy.feelslike > 0.5) calDesc += ' Feels like ' + dy.feelslike.toFixed(1) + '°C — bracing wind chill, expect slower drying.';
+  else calDesc += ' Feels like ' + dy.feelslike.toFixed(1) + '°C.';
 
   var calLink = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     '&text=' + encodeURIComponent('Wash & dry laundry on ' + eventDateStr) +
@@ -1366,7 +1402,7 @@ function showPlannerDetail(idx){
   el.style.display='block';
   el.innerHTML='<strong style="color:'+barColor(dy.score)+';font-size:.9rem">'+dayName(dy.date)+' — plan <span style="font-size:.75rem;font-weight:normal;opacity:.7">(Daily summary)</span></strong><br>'+
     '<span class="muted">Drying index: <strong>'+dy.score+'/100</strong> — '+v.text+'</span><br>'+
-    '<span class="muted" style="display:block;margin:4px 0 8px">'+dy.temp.toFixed(1)+'\u00b0C \u00b7 '+Math.round(dy.hum)+'% humidity \u00b7 '+Math.round(dy.wind/1.60934)+' mph wind \u00b7 '+(dy.rain>0?dy.rain.toFixed(1)+' mm daytime precip':'no daytime precip')+'</span>'+
+    '<span class="muted" style="display:block;margin:4px 0 8px">'+dy.temp.toFixed(1)+'\u00b0C \u00b7 '+Math.round(dy.hum)+'% humidity \u00b7 '+Math.round(dy.wind/1.60934)+' mph wind \u00b7 Feels '+dy.feelslike.toFixed(1)+'\u00b0C \u00b7 '+(dy.rain>0?dy.rain.toFixed(1)+' mm daytime precip':'no daytime precip')+'</span>'+
     '<p style="margin:0 0 10px;line-height:1.5">'+expl+bestNote+'</p>'+
     bullets + '<br><br>'+
     calButtonsHtml;
@@ -1593,6 +1629,14 @@ window.addEventListener('storage',function(e){if(e.key==='ld_dark'){var v=e.newV
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes — a gentle breeze replaces the damp air around the fabric and speeds evaporation. Very strong gusts can damage items or cause peg marks, so secure bedding and long garments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the 'Feels like (day)' factor mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It averages the daytime apparent temperature — how cold it actually feels with the wind, not just the thermometer reading. The score blends it with the actual air temperature; on blustery cold days a 'Bracing wind chill — feels colder than the reading, so expect slower drying.' note appears and extra time is added to the drying estimate, because evaporation slows when it feels near or below 5–10°C. When the feels-like reading is at or near freezing, the score drops to zero to keep wet fabric off the line."
       }
     },
     {
